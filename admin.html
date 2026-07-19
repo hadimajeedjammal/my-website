@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم المطورّة - الدقيقة 90</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-box { background-color: rgba(26, 37, 48, 0.95); border-radius: 12px; padding: 30px; max-width: 900px; margin: 0 auto; box-shadow: 0 8px 25px rgba(0,0,0,0.5); color: white; }
+        .form-group { margin-bottom: 15px; display: flex; flex-direction: column; gap: 5px; }
+        .form-group label { font-weight: 700; }
+        .form-group input, .form-group textarea, .form-group select { padding: 10px; border-radius: 6px; border: 1px solid #3498db; background-color: #1a2530; color: white; font-family: 'Cairo', sans-serif; }
+        .admin-btn { background-color: #e74c3c; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; font-size: 16px; transition: background 0.3s; margin-top: 10px; }
+        .admin-btn:hover { background-color: #c0392b; }
+        .tab-nav { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab-btn { background-color: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .tab-btn.active { background-color: #e74c3c; }
+        
+        /* تنسيق جداول التعديل والحذف */
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 20px; background-color: #1a2530; color: white; border-radius: 8px; overflow: hidden; }
+        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .data-table th { background-color: #2c3e50; color: #3498db; }
+        .btn-edit { background-color: #f39c12; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-left: 5px; }
+        .btn-delete { background-color: #c0392b; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo"><a href="index.html">الدقيقة <span>90</span></a></div>
+        <h2 style="color: white;">لوحة التحكم الكاملة</h2>
+    </header>
+
+    <main class="content-wrapper">
+        <div class="admin-box">
+            
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="switchTab('match-section')">إدارة المباريات</button>
+                <button class="tab-btn" onclick="switchTab('news-section')">إدارة الأخبار</button>
+                <button class="tab-btn" onclick="switchTab('ads-section')">إعدادات الإعلانات</button>
+            </div>
+
+            <!-- 1. قسم المباريات -->
+            <div id="match-section" class="form-container">
+                <form id="match-form">
+                    <h3 id="match-form-title">إضافة / تعديل مباراة</h3>
+                    <input type="hidden" id="match-id">
+                    <div class="form-group"><label>الفريق الأول (يمين):</label><input type="text" id="team1" required></div>
+                    <div class="form-group"><label>رابط علم الفريق الأول:</label><input type="text" id="logo1" required></div>
+                    <div class="form-group"><label>الفريق الثاني (يسار):</label><input type="text" id="team2" required></div>
+                    <div class="form-group"><label>رابط علم الفريق الثاني:</label><input type="text" id="logo2" required></div>
+                    <div class="form-group"><label>اسم البطولة:</label><input type="text" id="tournament" required></div>
+                    <div class="form-group"><label>الحالة أو وقت البدء (اكتب "جارية حالياً" للوميض الأحمر):</label><input type="text" id="match-time" placeholder="مثال: 09:45 م أو جارية حالياً" required></div>
+                    <div class="form-group"><label>رابط البث (Iframe):</label><input type="text" id="stream-url"></div>
+                    <div class="form-group"><label>الوصف:</label><textarea id="match-desc" rows="3"></textarea></div>
+                    <button type="button" class="admin-btn" onclick="saveMatch()">حفظ المباراة</button>
+                </form>
+
+                <h4>المباريات الحالية المجدولة:</h4>
+                <table class="data-table">
+                    <thead>
+                        <tr><th>المباراة</th><th>البطولة</th><th>الحالة/الوقت</th><th>التحكم</th></tr>
+                    </thead>
+                    <tbody id="matches-list"></tbody>
+                </table>
+            </div>
+
+            <!-- 2. قسم الأخبار -->
+            <div id="news-section" class="form-container" style="display: none;">
+                <form id="news-form">
+                    <h3 id="news-form-title">إضافة / تعديل خبر</h3>
+                    <input type="hidden" id="news-id">
+                    <div class="form-group"><label>عنوان الخبر الرئيسي:</label><input type="text" id="news-title" required></div>
+                    <div class="form-group"><label>رابط صورة الخبر:</label><input type="text" id="news-img" required></div>
+                    <div class="form-group"><label>نص الخبر بالكامل:</label><textarea id="news-content" rows="5" required></textarea></div>
+                    <button type="button" class="admin-btn" onclick="saveNews()">حفظ الخبر</button>
+                </form>
+
+                <h4>الأخبار المنشورة:</h4>
+                <table class="data-table">
+                    <thead>
+                        <tr><th>العنوان</th><th>التحكم</th></tr>
+                    </thead>
+                    <tbody id="news-list"></tbody>
+                </table>
+            </div>
+
+            <!-- 3. قسم إعدادات الإعلانات -->
+            <div id="ads-section" class="form-container" style="display: none;">
+                <form id="ads-form">
+                    <h3>إعدادات كود الإعلانات (Google AdSense)</h3>
+                    <br>
+                    <div class="form-group">
+                        <label>كود الإعلان الرئيسي (بين كروت المباريات):</label>
+                        <textarea id="ad-main" rows="4" placeholder="ألصق كود الـ Script الخاص بجوجل هنا..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>كود الإعلان العلوي (داخل صفحات المشغل والأخبار):</label>
+                        <textarea id="ad-top" rows="4" placeholder="ألصق كود الإعلان العلوي..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>كود الإعلان السفلي (تحت المشغل والأخبار):</label>
+                        <textarea id="ad-bottom" rows="4" placeholder="ألصق كود الإعلان السفلي..."></textarea>
+                    </div>
+                    <button type="button" class="admin-btn" onclick="saveAds()">حفظ وإطلاق الإعلانات فوراً</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // التبديل بين الأقسام
+        function switchTab(sectionId) {
+            document.getElementById('match-section').style.display = sectionId === 'match-section' ? 'block' : 'none';
+            document.getElementById('news-section').style.display = sectionId === 'news-section' ? 'block' : 'none';
+            document.getElementById('ads-section').style.display = sectionId === 'ads-section' ? 'block' : 'none';
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderLists();
+        }
+
+        // إعداد وعرض القوائم (المباريات والأخبار)
+        function renderLists() {
+            const matches = JSON.parse(localStorage.getItem('site-matches')) || [];
+            const news = JSON.parse(localStorage.getItem('site-news')) || [];
+
+            // عرض المباريات
+            const matchesList = document.getElementById('matches-list');
+            matchesList.innerHTML = matches.map(m => `
+                <tr>
+                    <td>${m.team1} × ${m.team2}</td>
+                    <td>${m.tournament}</td>
+                    <td><span style="color: ${m.time === 'jarie' || m.time.includes('جارية') ? '#e74c3c' : '#fff'}">${m.time}</span></td>
+                    <td>
+                        <button class="btn-edit" onclick="editMatch(${m.id})">تعديل</button>
+                        <button class="btn-delete" onclick="deleteMatch(${m.id})">حذف</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // عرض الأخبار
+            const newsList = document.getElementById('news-list');
+            newsList.innerHTML = news.map(n => `
+                <tr>
+                    <td>${n.title}</td>
+                    <td>
+                        <button class="btn-edit" onclick="editNews(${n.id})">تعديل</button>
+                        <button class="btn-delete" onclick="deleteNews(${n.id})">حذف</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // حفظ أو تعديل مباراة
+        function saveMatch() {
+            const id = document.getElementById('match-id').value;
+            let matches = JSON.parse(localStorage.getItem('site-matches')) || [];
+
+            const matchData = {
+                id: id ? parseInt(id) : Date.now(),
+                team1: document.getElementById('team1').value,
+                logo1: document.getElementById('logo1').value,
+                team2: document.getElementById('team2').value,
+                logo2: document.getElementById('logo2').value,
+                tournament: document.getElementById('tournament').value,
+                time: document.getElementById('match-time').value,
+                stream: document.getElementById('stream-url').value,
+                desc: document.getElementById('match-desc').value
+            };
+
+            if (id) {
+                matches = matches.map(m => m.id === matchData.id ? matchData : m);
+            } else {
+                matches.push(matchData);
+            }
+
+            localStorage.setItem('site-matches', JSON.stringify(matches));
+            alert('تم حفظ البيانات وتحديث الجدول!');
+            document.getElementById('match-form').reset();
+            document.getElementById('match-id').value = '';
+            document.getElementById('match-form-title').innerText = "إضافة / تعديل مباراة";
+            renderLists();
+        }
+
+        function editMatch(id) {
+            const matches = JSON.parse(localStorage.getItem('site-matches')) || [];
+            const match = matches.find(m => m.id === id);
+            if (match) {
+                document.getElementById('match-id').value = match.id;
+                document.getElementById('team1').value = match.team1;
+                document.getElementById('logo1').value = match.logo1;
+                document.getElementById('team2').value = match.team2;
+                document.getElementById('logo2').value = match.logo2;
+                document.getElementById('tournament').value = match.tournament;
+                document.getElementById('match-time').value = match.time;
+                document.getElementById('stream-url').value = match.stream;
+                document.getElementById('match-desc').value = match.desc;
+                document.getElementById('match-form-title').innerText = "تعديل المباراة الحالية";
+                window.scrollTo(0,0);
+            }
+        }
+
+        function deleteMatch(id) {
+            if(confirm('هل أنت متأكد من حذف هذه المباراة نهائياً؟')) {
+                let matches = JSON.parse(localStorage.getItem('site-matches')) || [];
+                matches = matches.filter(m => m.id !== id);
+                localStorage.setItem('site-matches', JSON.stringify(matches));
+                renderLists();
+            }
+        }
+
+        // حفظ أو تعديل خبر
+        function saveNews() {
+            const id = document.getElementById('news-id').value;
+            let news = JSON.parse(localStorage.getItem('site-news')) || [];
+
+            const newsData = {
+                id: id ? parseInt(id) : Date.now(),
+                title: document.getElementById('news-title').value,
+                img: document.getElementById('news-img').value,
+                content: document.getElementById('news-content').value
+            };
+
+            if (id) {
+                news = news.map(n => n.id === newsData.id ? newsData : n);
+            } else {
+                news.push(newsData);
+            }
+
+            localStorage.setItem('site-news', JSON.stringify(news));
+            alert('تم حفظ الخبر وتحديث الموقع!');
+            document.getElementById('news-form').reset();
+            document.getElementById('news-id').value = '';
+            document.getElementById('news-form-title').innerText = "إضافة / تعديل خبر";
+            renderLists();
+        }
+
+        function editNews(id) {
+            const news = JSON.parse(localStorage.getItem('site-news')) || [];
+            const n = news.find(item => item.id === id);
+            if (n) {
+                document.getElementById('news-id').value = n.id;
+                document.getElementById('news-title').value = n.title;
+                document.getElementById('news-img').value = n.img;
+                document.getElementById('news-content').value = n.content;
+                document.getElementById('news-form-title').innerText = "تعديل الخبر الحالي";
+                window.scrollTo(0,0);
+            }
+        }
+
+        function deleteNews(id) {
+            if(confirm('هل أنت متأكد من حذف هذا الخبر؟')) {
+                let news = JSON.parse(localStorage.getItem('site-news')) || [];
+                news = news.filter(n => n.id !== id);
+                localStorage.setItem('site-news', JSON.stringify(news));
+                renderLists();
+            }
+        }
+
+        // إعدادات الإعلانات
+        function saveAds() {
+            const ads = {
+                main: document.getElementById('ad-main').value,
+                top: document.getElementById('ad-top').value,
+                bottom: document.getElementById('ad-bottom').value
+            };
+            localStorage.setItem('site-ads', JSON.stringify(ads));
+            alert('تم تحديث أكواد الإعلانات في كامل أرجاء الموقع!');
+        }
+
+        // تحميل الإعلانات المخزنة سابقاً عند فتح التبويبة
+        window.onload = function() {
+            renderLists();
+            const ads = JSON.parse(localStorage.getItem('site-ads'));
+            if(ads) {
+                document.getElementById('ad-main').value = ads.main || '';
+                document.getElementById('ad-top').value = ads.top || '';
+                document.getElementById('ad-bottom').value = ads.bottom || '';
+            }
+        }
+    </script>
+</body>
+</html>

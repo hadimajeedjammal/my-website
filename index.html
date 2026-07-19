@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدقيقة 90 - منصتك الكروية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الترويسة الأصلية -->
+    <header class="main-header">
+        <div class="logo">
+            <a href="#">الدقيقة <span>90</span></a>
+        </div>
+        <nav class="navbar">
+            <a href="#" class="nav-link active">الرئيسية</a>
+            <a href="#matches" class="nav-link">مباريات اليوم</a>
+            <a href="#news" class="nav-link">آخر الأخبار</a>
+            <a href="#about" class="nav-link">عن الموقع</a>
+        </nav>
+        <div class="header-social">
+            <a href="https://t.me/minute90live" class="tg-notice" target="_blank">
+                <span>انضم لقناتنا</span>
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <a href="https://t.me/minute90live" target="_blank" class="icon"><i class="fab fa-telegram"></i></a>
+            <a href="https://www.instagram.com/meminute90live" target="_blank" class="icon"><i class="fab fa-instagram"></i></a>
+        </div>
+    </header>
+
+    <!-- جسم الموقع -->
+    <main class="content-wrapper">
+        
+        <!-- قسم مباريات اليوم (سيتم توليده ديناميكياً) -->
+        <section id="matches" class="matches-section">
+            <div class="section-title">
+                <h2><span>•</span> مباريات اليوم</h2>
+            </div>
+            <div class="matches-container" id="dynamic-matches">
+                <!-- جافا سكريبت سيضع المباريات والإعلانات هنا -->
+            </div>
+        </section>
+
+        <!-- قسم آخر الأخبار (سيتم توليده ديناميكياً) -->
+        <section id="news" class="news-section">
+            <div class="section-title">
+                <h2><span>•</span> آخر الأخبار</h2>
+            </div>
+            <div class="news-grid" id="dynamic-news">
+                <!-- جافا سكريبت سيضع الأخبار هنا -->
+            </div>
+        </section>
+
+        <!-- قسم عن الموقع والسياسات (ثابت) -->
+        <section id="about" class="news-section" style="margin-top: 50px;">
+            <div class="section-title">
+                <h2><span>•</span> عن الموقع والسياسات</h2>
+            </div>
+            <div class="news-grid">
+                <a href="about-item.html?page=about" class="news-card">
+                    <div class="news-img-box"><img src="about.jpg" alt="من نحن"></div>
+                    <div class="news-title-box"><h3>من نحن</h3></div>
+                </a>
+                <a href="about-item.html?page=contact" class="news-card">
+                    <div class="news-img-box"><img src="contact.jpg" alt="اتصل بنا"></div>
+                    <div class="news-title-box"><h3>اتصل بنا</h3></div>
+                </a>
+                <a href="about-item.html?page=privacy" class="news-card">
+                    <div class="news-img-box"><img src="privacy.jpg" alt="سياسة الخصوصية"></div>
+                    <div class="news-title-box"><h3>سياسة الخصوصية</h3></div>
+                </a>
+                <a href="about-item.html?page=terms" class="news-card">
+                    <div class="news-img-box"><img src="terms.jpg" alt="شروط الاستخدام"></div>
+                    <div class="news-title-box"><h3>شروط الاستخدام</h3></div>
+                </a>
+                <a href="about-item.html?page=disclaimer" class="news-card">
+                    <div class="news-img-box"><img src="disclaimer.jpg" alt="إخلاء المسؤولية"></div>
+                    <div class="news-title-box"><h3>إخلاء المسؤولية</h3></div>
+                </a>
+                <a href="about-item.html?page=dmca" class="news-card">
+                    <div class="news-img-box"><img src="dmca.jpg" alt="DMCA"></div>
+                    <div class="news-title-box"><h3>حقوق الملكية الفكرية DMCA</h3></div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- حقوق الملكية أسفل الموقع (Footer) -->
+    <footer class="main-footer">
+        <p>جميع الحقوق محفوظة © <span id="year"></span> لـ <a href="#">الدقيقة 90</a></p>
+        <p class="dmca-footer-text">شعارنا السرعة والشفافية. محتوى الموقع محمي بموجب قوانين الملكية الفكرية الدولية.</p>
+    </footer>
+
+    <!-- محرك الربط السحري بين لوحة التحكم والصفحة الرئيسية -->
+    <script>
+        // تحديد السنة الحالية تلقائياً في الحقوق
+        document.getElementById('year').innerText = new Date().getFullYear();
+
+        // قراءة البيانات المخزنة من لوحة التحكم
+        const localMatches = JSON.parse(localStorage.getItem('site-matches')) || [];
+        const localNews = JSON.parse(localStorage.getItem('site-news')) || [];
+        const localAds = JSON.parse(localStorage.getItem('site-ads')) || { main: '', top: '', bottom: '' };
+
+        // 1. عرض المباريات + حشر الإعلان تلقائياً بالمنتصف
+        const matchesContainer = document.getElementById('dynamic-matches');
+        if(localMatches.length === 0) {
+            matchesContainer.innerHTML = '<p style="text-align:center; color:#bdc3c7;">لا يوجد مباريات مجدولة لليوم.</p>';
+        } else {
+            let matchesHTML = '';
+            localMatches.forEach((match, index) => {
+                // فحص إذا كانت المباراة جارية لتشغيل الوميض الأحمر
+                const isLive = match.time.includes('جارية') || match.time === 'jarie';
+                const cardClass = isLive ? 'match-card live' : 'match-card';
+                const dotHTML = isLive ? '<span class="live-dot"></span> ' : '';
+
+                // تخزين المعطيات لنقلها لصفحة المشغل عند الضغط
+                matchesHTML += `
+                    <a href="match.html?matchId=${match.id}" class="${cardClass}">
+                        <div class="team right-team">
+                            <img src="${match.logo1}" alt="${match.team1}">
+                            <span class="team-name">${match.team1}</span>
+                        </div>
+                        <div class="match-info">
+                            <span class="tournament">${match.tournament}</span>
+                            <div class="status-box">
+                                ${dotHTML}
+                                <span class="status-text">${match.time}</span>
+                            </div>
+                        </div>
+                        <div class="team left-team">
+                            <img src="${match.logo2}" alt="${match.team2}">
+                            <span class="team-name">${match.team2}</span>
+                        </div>
+                    </a>
+                `;
+
+                // وضع كرت الإعلان المخصص بعد أول مباراة تلقائياً
+                if(index === 0 && localAds.main) {
+                    matchesHTML += `
+                        <div class="ad-card">
+                            <span class="ad-label">إعلان</span>
+                            <div>${localAds.main}</div>
+                        </div>
+                    `;
+                }
+            });
+            matchesContainer.innerHTML = matchesHTML;
+        }
+
+        // 2. عرض الأخبار ديناميكياً
+        const newsContainer = document.getElementById('dynamic-news');
+        if(localNews.length === 0) {
+            newsContainer.innerHTML = '<p style="text-align:center; color:#bdc3c7; grid-column: 1/-1;">لا توجد أخبار منشورة حالياً.</p>';
+        } else {
+            newsContainer.innerHTML = localNews.map(newsItem => `
+                <a href="news-item.html?newsId=${newsItem.id}" class="news-card">
+                    <div class="news-img-box">
+                        <img src="${newsItem.img}" alt="${newsItem.title}">
+                    </div>
+                    <div class="news-title-box">
+                        <h3>${newsItem.title}</h3>
+                    </div>
+                </a>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

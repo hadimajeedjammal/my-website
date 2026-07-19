@@ -1,0 +1,593 @@
+/* 1. إعدادات عامة وتطبيق خط Cairo الرياضي المميز */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+    scroll-behavior: smooth; /* تجعل التنقل بين أقسام الصفحة ناعماً وانسيابياً */
+}
+
+body {
+    /* تجهيز الخلفية التي صنعتها */
+    background-image: url('background.jpg'); /* استبدل background.jpg باسم ملف صورتك */
+    background-size: cover; /* تجعل الصورة تغطي كامل الشاشة دائماً */
+    background-position: center; /* تثبيت منتصف الصورة في المنتصف */
+    background-repeat: no-repeat; /* عدم تكرار الصورة */
+    background-attachment: fixed; /* تثبيت الخلفية عند النزول لأسفل (تعطي تأثيراً فخماً) */
+    min-height: 100vh;
+    color: #ffffff; /* جعل النص الافتراضي أبيض ليظهر بوضوح فوق الخلفيات الغامقة */
+}
+
+/* 2. تصميم الترويسة الشفافة لتظهر الخلفية من ورائها بشكل أنيق */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background-color: rgba(26, 37, 48, 0.85); /* لون داكن وشفاف ليعطي تباين مع الخلفية */
+    backdrop-filter: blur(10px); /* تأثير ضبابي زجاجي خلف الترويسة */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* 3. تصميم شعار "الدقيقة 90" بخط عريض وجميل */
+.logo a {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo a span {
+    color: #e74c3c; /* تلوين رقم 90 باللون الأحمر الرياضي الناري */
+}
+
+/* 4. قائمة التنقل الروابط العلوية */
+.navbar .nav-link {
+    text-decoration: none;
+    color: #bdc3c7;
+    margin: 0 18px;
+    font-weight: 700;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+/* تأثير حركة خط تحت الكلمة عند مرور الماوس */
+.navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: #e74c3c;
+    transition: width 0.3s ease;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+    width: 100%;
+}
+
+.navbar .nav-link:hover, 
+.navbar .nav-link.active {
+    color: #ffffff;
+}
+
+/* 5. مساحة المحتوى */
+.content-wrapper {
+    padding: 40px 8%;
+}
+
+/* تنسيق خاص للأجهزة الذكية (الموبايل) ليكون متجاوباً 100% */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column; /* ترتيب اللوجو والقائمة تحت بعض بالموبايل */
+        gap: 15px;
+        padding: 15px 2%;
+    }
+    .navbar .nav-link {
+        margin: 0 8px;
+        font-size: 14px;
+    }
+}
+/* تنسيق قسم التواصل في الترويسة */
+.header-social {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* تنسيق زر إشعار التليجرام */
+.tg-notice {
+    background-color: #0088cc; /* لون التليجرام */
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.3s ease, background 0.3s;
+}
+
+.tg-notice:hover {
+    transform: scale(1.05);
+    background-color: #006699;
+}
+
+/* حركة بسيطة للسهم عشان يلفت الانتباه */
+.tg-notice i {
+    animation: moveArrow 1s infinite alternate;
+}
+
+@keyframes moveArrow {
+    from { transform: translateX(0); }
+    to { transform: translateX(-5px); }
+}
+
+/* تنسيق الأيقونات */
+.icon {
+    font-size: 22px;
+    color: white;
+    transition: color 0.3s;
+    text-decoration: none;
+}
+
+.icon:hover {
+    color: #e74c3c; /* لون عند مرور الماوس */
+}
+
+/* تعديل للموبايل عشان ما يزحم التصميم */
+@media (max-width: 900px) {
+    .tg-notice span {
+        display: none; /* إخفاء النص في الشاشات الصغيرة واكتفاء بالأيقونة */
+    }
+}
+/* --- قسم المباريات --- */
+.matches-section {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.section-title h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title h2 span {
+    color: #e74c3c;
+    animation: blink 1s infinite alternate;
+}
+
+.matches-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* المسافة بين البطاقات والإعلانات */
+    max-width: 800px;
+    margin: 0 auto; /* جعل الجدول في منتصف الصفحة */
+}
+
+/* --- تصميم بطاقة المباراة الأساسي الشبيه بالصورة --- */
+.match-card {
+    background-color: rgba(255, 255, 255, 0.95); /* خلفية بيضاء مريحة مثل الصورة مائلة للشفافية خفيفاً */
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    color: #333333;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.match-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* --- تنسيق الفرق والشعارات --- */
+.team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 30%;
+}
+
+.team img {
+    width: 60px; /* حجم الشعار */
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.team-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+/* --- منتصف البطاقة (المعلومات والحالة) --- */
+.match-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 40%;
+    text-align: center;
+}
+
+.tournament {
+    font-size: 14px;
+    color: #7f8c8d;
+    font-weight: 600;
+}
+
+.status-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f8f9fa;
+    padding: 6px 20px;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+}
+
+.status-text {
+    font-size: 20px;
+    font-weight: 900;
+    color: #1a2530;
+}
+
+/* --- تأثير المباراة الجارية والوميض الأحمر --- */
+.match-card.live .status-box {
+    background-color: #fff5f5;
+    border-color: #feb2b2;
+}
+
+.match-card.live .status-text {
+    color: #e74c3c; /* الكلمة باللون الأحمر المميّز */
+}
+
+.live-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #e74c3c;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 1s infinite; /* تشغيل حركة الوميض */
+}
+
+/* أنيميشن الوميض للون الأحمر */
+@keyframes pulse {
+    0% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+    70% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 6px rgba(231, 76, 60, 0); }
+    100% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+}
+
+/* --- تصميم كرت الإعلانات وسط البطاقات --- */
+.ad-card {
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.9), rgba(26, 37, 48, 0.9));
+    border: 2px dashed #3498db;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    color: #ecf0f1;
+}
+
+.ad-label {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    background-color: #3498db;
+    color: white;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* --- التجاوب مع شاشات الموبايل الصغيرة --- */
+@media (max-width: 600px) {
+    .match-card {
+        padding: 15px 10px;
+    }
+    .team-name {
+        font-size: 14px;
+    }
+    .team img {
+        width: 40px;
+    }
+    .status-text {
+        font-size: 16px;
+    }
+    .tournament {
+        font-size: 12px;
+    }
+}
+/* --- تنسيقات صفحة المشغل --- */
+.player-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.match-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+}
+
+/* كرت التغطية العلوي */
+.match-cover {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1000') no-repeat center center/cover;
+    border-radius: 12px;
+    height: 180px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+}
+
+.cover-team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-weight: 900;
+    font-size: 20px;
+}
+
+.cover-team img {
+    width: 70px;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.cover-vs {
+    font-size: 45px;
+    font-weight: 900;
+    color: white;
+    font-style: italic;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+/* تبويبات الجودات والسيرفرات */
+.servers-tabs {
+    background-color: #ffffff;
+    border-radius: 8px 8px 0 0;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.server-btn {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 6px;
+    color: #3498db;
+    transition: all 0.2s ease;
+}
+
+.server-btn.active {
+    background-color: #3498db;
+    color: white;
+}
+
+/* شاشة مشغل الفيديو */
+.video-player-box {
+    background-color: #000000;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    position: relative;
+    padding-top: 56.25%; /* أبعاد شاشات العرض القياسية 16:9 */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.video-player-box iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+/* تنسيق الإعلانات الخاصة بصفحة المباراة */
+.match-page-ad {
+    margin: 15px 0;
+    border-color: #e74c3c; /* لون مميز للإعلانات الداخلية */
+}
+
+/* صندوق وصف المباراة أسفل المشغل */
+.match-description-box {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    color: #333333;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    border-right: 5px solid #e74c3c; /* خط أحمر جانبي يعطي طابع رياضي */
+}
+
+.match-description-box h3 {
+    font-size: 18px;
+    color: #1a2530;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.match-description-box h3 i {
+    color: #e74c3c;
+}
+
+.description-content {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #555555;
+}
+/* --- قسم الأخبار --- */
+.news-section {
+    margin-top: 50px; /* مسافة تفصل بين جدول المباريات والأخبار */
+    width: 100%;
+    background-color: rgba(26, 37, 48, 0.7); /* صندوق داكن يجمع الأخبار مثل الصورة */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* تصميم الشبكة لعرض 4 كروت بجانب بعضها وتصبح متجاوبة */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+/* كرت الخبر الفردي */
+.news-card {
+    background-color: #1a2530;
+    border-radius: 8px;
+    overflow: hidden;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+}
+
+/* صندوق الصورة للحفاظ على الأبعاد ثابتة */
+.news-img-box {
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+}
+
+.news-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* جعل الصورة تغطي المربع تماماً دون تشويه */
+}
+
+/* صندوق عنوان الخبر أسفل الصورة */
+.news-title-box {
+    padding: 12px;
+    background-color: rgba(26, 37, 48, 0.95);
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+}
+
+.news-title-box h3 {
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+    width: 100%;
+}
+
+/* --- تنسيقات صفحة الخبر الداخلية --- */
+.news-page-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: rgba(26, 37, 48, 0.9);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.single-news-title {
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.single-news-img {
+    width: 100%;
+    max-height: 400px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.single-news-img img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.single-news-content {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #e0e0e0;
+    margin: 20px 0;
+    text-align: justify;
+}
+
+.section-divider {
+    border: 0;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 40px 0;
+}
+
+.other-news-section {
+    width: 100%;
+}
+/* --- تنسيق تذييل الصفحة (حقوق الملكية) --- */
+.main-footer {
+    background-color: rgba(26, 37, 48, 0.95);
+    text-align: center;
+    padding: 25px 20px;
+    margin-top: 60px;
+    border-top: 3px solid #e74c3c; /* خط علوي أحمر ناري متناسق مع شعار الموقع */
+    color: #bdc3c7;
+    font-size: 14px;
+}
+
+.main-footer a {
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dmca-footer-text {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-top: 8px;
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عن الموقع - الدقيقة 90</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الترويسة الأصلية -->
+    <header class="main-header">
+        <div class="logo"><a href="index.html">الدقيقة <span>90</span></a></div>
+        <nav class="navbar">
+            <a href="index.html" class="nav-link">الرئيسية</a>
+            <a href="index.html#matches" class="nav-link">مباريات اليوم</a>
+            <a href="index.html#news" class="nav-link">آخر الأخبار</a>
+            <a href="index.html#about" class="nav-link active">عن الموقع</a>
+        </nav>
+        <div class="header-social">
+            <a href="https://t.me/minute90live" class="tg-notice" target="_blank"><span>انضم لقناتنا</span><i class="fas fa-arrow-left"></i></a>
+            <a href="https://t.me/minute90live" target="_blank" class="icon"><i class="fab fa-telegram"></i></a>
+            <a href="https://www.instagram.com/meminute90live" target="_blank" class="icon"><i class="fab fa-instagram"></i></a>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <div class="news-page-container">
+            
+            <!-- العنوان (سيتم تعبئته ديناميكياً) -->
+            <h1 class="single-news-title" id="page-title">عن الموقع</h1>
+
+            <!-- إعلان علوي -->
+            <div class="ad-card match-page-ad">
+                <span class="ad-label">إعلان</span>
+                <p>مساحة إعلانية علوية مخصصة</p>
+            </div>
+
+            <!-- صورة التبويبة في المنتصف -->
+            <div class="single-news-img">
+                <img id="page-img" src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800" alt="صورة الصفحة">
+            </div>
+
+            <!-- نص المحتوى الثابت المضاف -->
+            <article class="single-news-content" id="page-content" style="font-size: 18px; text-align: center;">
+                <!-- سيتم حقن النص البرمجي هنا بناءً على الكرت المختار -->
+            </article>
+
+            <!-- إعلان سفلي -->
+            <div class="ad-card match-page-ad">
+                <span class="ad-label">إعلان</span>
+                <p>مساحة إعلانية سفلية مخصصة</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- كود جافا سكريبت بسيط للغاية لعرض النص الصحيح والصورة الصحيحة بناءً على الصفحة المفتوحة -->
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const page = urlParams.get('page');
+
+        const pagesData = {
+            about: {
+                title: "من نحن",
+                content: "مرحبًا بكم في دقيقة 90، منصة عربية تهدف إلى تقديم تجربة سهلة وسريعة لمتابعة أخبار كرة القدم، جداول المباريات، النتائج، والمحتوى الرياضي. نسعى لتقديم أفضل تجربة للمستخدم مع تصميم بسيط وسريع يناسب جميع الأجهزة.",
+                img: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800"
+            },
+            contact: {
+                title: "اتصل بنا",
+                content: "إذا كان لديك أي استفسار أو اقتراح أو ترغب في الإبلاغ عن مشكلة، يمكنك التواصل معنا عبر البريد الإلكتروني: support@yourdomain.com أو من خلال نموذج التواصل الموجود في الموقع.",
+                img: "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?w=800"
+            },
+            privacy: {
+                title: "سياسة الخصوصية",
+                content: "نحترم خصوصية زوار موقعنا. قد نقوم بجمع بعض البيانات غير الشخصية مثل نوع الجهاز والمتصفح لتحسين تجربة الاستخدام. كما قد يستخدم الموقع ملفات تعريف الارتباط (Cookies) وخدمات إعلانية مثل Google AdSense لعرض إعلانات مناسبة للمستخدمين.",
+                img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800"
+            },
+            terms: {
+                title: "شروط الاستخدام",
+                content: "باستخدامك لهذا الموقع فإنك توافق على الالتزام بجميع القوانين والأنظمة المعمول بها. يمنع إساءة استخدام الموقع أو محاولة الإضرار بخدماته، ويحق لإدارة الموقع تعديل هذه الشروط في أي وقت.",
+                img: "https://images.unsplash.com/photo-1450133064473-71024230f91b?w=800"
+            },
+            disclaimer: {
+                title: "إخلاء المسؤولية",
+                content: "يتم توفير المحتوى الموجود في الموقع لأغراض إعلامية فقط. لا نضمن دقة أو اكتمال جميع المعلومات، ولا نتحمل المسؤولية عن أي خسائر أو أضرار قد تنتج عن استخدام الموقع أو الاعتماد على المعلومات المنشورة فيه.",
+                img: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800"
+            },
+            dmca: {
+                title: "حقوق الملكية الفكرية DMCA",
+                content: "نحترم حقوق الملكية الفكرية. إذا كنت تعتقد أن أي محتوى على الموقع ينتهك حقوق النشر الخاصة بك، يرجى التواصل معنا مع تقديم تفاصيل الانتهاك، وسنعمل على مراجعة الطلب واتخاذ الإجراء المناسب في أقرب وقت.",
+                img: "https://images.unsplash.com/photo-1505664194762-859a0f0b5775?w=800"
+            }
+        };
+
+        if(pagesData[page]) {
+            document.getElementById('page-title').innerText = pagesData[page].title;
+            document.getElementById('page-content').innerText = pagesData[page].content;
+            document.getElementById('page-img').src = pagesData[page].img;
+            document.title = pagesData[page].title + " - الدقيقة 90";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النقل المباشر - الدقيقة 90</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الترويسة الأصلية ثابتة -->
+    <header class="main-header">
+        <div class="logo"><a href="index.html">الدقيقة <span>90</span></a></div>
+        <nav class="navbar">
+            <a href="index.html" class="nav-link">الرئيسية</a>
+            <a href="index.html#matches" class="nav-link active">مباريات اليوم</a>
+            <a href="index.html#news" class="nav-link">آخر الأخبار</a>
+            <a href="index.html#about" class="nav-link">عن الموقع</a>
+        </nav>
+        <div class="header-social">
+            <a href="https://t.me/minute90live" class="tg-notice" target="_blank"><span>انضم لقناتنا</span><i class="fas fa-arrow-left"></i></a>
+            <a href="https://t.me/minute90live" target="_blank" class="icon"><i class="fab fa-telegram"></i></a>
+            <a href="https://www.instagram.com/meminute90live" target="_blank" class="icon"><i class="fab fa-instagram"></i></a>
+        </div>
+    </header>
+
+    <!-- محتوى صفحة المشغل الديناميكي -->
+    <main class="content-wrapper">
+        <div class="player-container" id="player-wrapper">
+            
+            <!-- عنوان البث -->
+            <h2 class="match-title" id="dynamic-title">جاري تحميل المباراة...</h2>
+
+            <!-- 1. كرت تغطية المباراة العلوي -->
+            <div class="match-cover">
+                <div class="cover-team">
+                    <img id="team1-img" src="" alt="">
+                    <span id="team1-name"></span>
+                </div>
+                <div class="cover-vs">VS</div>
+                <div class="cover-team">
+                    <img id="team2-img" src="" alt="">
+                    <span id="team2-name"></span>
+                </div>
+            </div>
+
+            <!-- إعلان علوي مضاف من لوحة التحكم -->
+            <div id="ad-top-slot"></div>
+
+            <!-- 2. أزرار تبويب الجودات والسيرفرات -->
+            <div class="servers-tabs">
+                <button class="server-btn active">البث الرئيسي الصوتية</button>
+                <button class="server-btn">جودة عالية 1</button>
+                <button class="server-btn">جودة متوسطة 2</button>
+            </div>
+
+            <!-- 3. شاشة مشغل الفيديو -->
+            <div class="video-player-box" id="video-container">
+                <!-- سيتم حقن الـ iframe أو الرابط هنا من لوحة التحكم -->
+            </div>
+
+            <!-- إعلان سفلي مضاف من لوحة التحكم -->
+            <div id="ad-bottom-slot"></div>
+
+            <!-- 4. صندوق وصف المباراة -->
+            <div class="match-description-box">
+                <h3><i class="fas fa-info-circle"></i> تفاصيل ووصف المباراة</h3>
+                <div class="description-content" id="dynamic-desc">
+                    <!-- سيتم حقن الوصف هنا -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- المحرك الذكي لقراءة تفاصيل المباراة المحددة -->
+    <script>
+        // 1. الحصول على معرف المباراة (matchId) من رابط الصفحة
+        const urlParams = new URLSearchParams(window.location.search);
+        const matchId = urlParams.get('matchId');
+
+        // 2. جلب البيانات من لوحة التحكم (localStorage)
+        const matches = JSON.parse(localStorage.getItem('site-matches')) || [];
+        const ads = JSON.parse(localStorage.getItem('site-ads')) || { main: '', top: '', bottom: '' };
+
+        // 3. البحث عن المباراة المطلوبة
+        const currentMatch = matches.find(m => m.id == matchId);
+
+        if (currentMatch) {
+            // حقن أسماء الفرق وأعلامها وعنوان الصفحة
+            document.title = `بث مباشر مباراة ${currentMatch.team1} ضد ${currentMatch.team2} - الدقيقة 90`;
+            document.getElementById('dynamic-title').innerText = `النقل المباشر لمباراة ${currentMatch.team1} بمواجهة ${currentMatch.team2}`;
+            
+            document.getElementById('team1-img').src = currentMatch.logo1;
+            document.getElementById('team1-img').alt = currentMatch.team1;
+            document.getElementById('team1-name').innerText = currentMatch.team1;
+
+            document.getElementById('team2-img').src = currentMatch.logo2;
+            document.getElementById('team2-img').alt = currentMatch.team2;
+            document.getElementById('team2-name').innerText = currentMatch.team2;
+
+            // حقن المشغل (الفيديو أو الـ Iframe المضاف من لوحة التحكم)
+            const videoContainer = document.getElementById('video-container');
+            if (currentMatch.stream) {
+                // إذا قمت بنسخ كود iframe كامل أو رابط، يتم عرضه هنا بشكل صحيح
+                if (currentMatch.stream.includes('<iframe')) {
+                    videoContainer.innerHTML = currentMatch.stream;
+                } else {
+                    videoContainer.innerHTML = `<iframe src="${currentMatch.stream}" allowfullscreen></iframe>`;
+                }
+            } else {
+                videoContainer.innerHTML = `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:white; font-weight:bold;">لم يبدأ البث المباشر لهذه المباراة بعد.</div>`;
+            }
+
+            // حقن وصف المباراة
+            document.getElementById('dynamic-desc').innerHTML = currentMatch.desc ? `<p>${currentMatch.desc}</p>` : `<p>تابعوا التغطية الحية للمباراة عبر موقعنا الدقيقة 90 بجودات مختلفة وسيرفرات سريعة.</p>`;
+
+            // 4. حقن الإعلانات المخصصة لصفحة المشغل
+            if(ads.top) {
+                document.getElementById('ad-top-slot').innerHTML = `<div class="ad-card match-page-ad"><span class="ad-label">إعلان</span><div>${ads.top}</div></div>`;
+            }
+            if(ads.bottom) {
+                document.getElementById('ad-bottom-slot').innerHTML = `<div class="ad-card match-page-ad"><span class="ad-label">إعلان</span><div>${ads.bottom}</div></div>`;
+            }
+
+        } else {
+            // في حال عدم العثور على المباراة
+            document.getElementById('player-wrapper').innerHTML = `
+                <div style="text-align:center; padding:50px; color:white;">
+                    <h2>عذراً، لم يتم العثور على تفاصيل هذه المباراة!</h2>
+                    <br>
+                    <a href="index.html" class="server-btn active" style="text-decoration:none; display:inline-block;">العودة للرئيسية</a>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
